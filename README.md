@@ -18,6 +18,8 @@ I am [Sneha](https://www.linkedin.com/in/sneharavindra), a Product Builder (Prod
 
 Give your agent Superpowers Rails: [Claude Code](#claude-code), [Codex CLI](#codex-cli), [Codex App](#codex-app), [Factory Droid](#factory-droid), [Gemini CLI](#gemini-cli), [OpenCode](#opencode), [Cursor](#cursor), [GitHub Copilot CLI](#github-copilot-cli).
 
+[Watch the demo →](https://youtu.be/r2ZgXiHv0ek)
+
 ## How it works
 
 It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do. 
