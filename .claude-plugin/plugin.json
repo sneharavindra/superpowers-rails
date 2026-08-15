@@ -1,0 +1,21 @@
+{
+  "name": "superpowers-rails",
+  "description": "Rails-focused fork of Superpowers: core skills library for Claude Code with TDD, debugging, collaboration patterns, and Rails conventions",
+  "version": "0.0.1-sneharavindra",
+  "author": {
+    "name": "Sneha Ravindra",
+    "email": "sneha.superjet997@silomails.com"
+  },
+  "homepage": "https://github.com/sneharavindra/superpowers-rails",
+  "repository": "https://github.com/sneharavindra/superpowers-rails",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "tdd",
+    "debugging",
+    "collaboration",
+    "best-practices",
+    "workflows",
+    "rails"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "superpowers-rails",
+  "displayName": "Superpowers Rails",
+  "description": "Rails-focused fork of Superpowers: core skills library with TDD, debugging, collaboration patterns, and Rails conventions",
+  "version": "6.1.1-rails",
+  "author": {
+    "name": "Sneha Ravindra",
+    "email": "sneha.superjet997@silomails.com"
+  },
+  "homepage": "https://github.com/sneharavindra/superpowers-rails",
+  "repository": "https://github.com/sneharavindra/superpowers-rails",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "tdd",
+    "debugging",
+    "collaboration",
+    "best-practices",
+    "workflows",
+    "rails"
+  ],
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "hooks": "./hooks/hooks-cursor.json"
+}

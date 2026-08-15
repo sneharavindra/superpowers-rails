@@ -1,0 +1,20 @@
+{
+  "name": "superpowers-dev",
+  "description": "Development marketplace for the Superpowers Rails skills library",
+  "owner": {
+    "name": "Sneha Ravindra",
+    "email": "sneha.superjet997@silomails.com"
+  },
+  "plugins": [
+    {
+      "name": "superpowers-rails",
+      "description": "Rails-focused fork of Superpowers: core skills library for Claude Code with TDD, debugging, collaboration patterns, and Rails conventions",
+      "version": "6.1.1-rails",
+      "source": "./",
+      "author": {
+        "name": "Sneha Ravindra",
+        "email": "sneha.superjet997@silomails.com"
+      }
+    }
+  ]
+}
