@@ -10,11 +10,9 @@ Superpowers Rails brings [Superpowers Rails](https://github.com/sneharavindra/su
 [Superpowers Rails](https://github.com/sneharavindra/superpowers-rails) is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
 
 
-## We're Hiring!
+## Who am I?
 
-We're hiring someone to help out full time with Superpowers community and code work. 
-You can read about the job at https://primeradiant.com/jobs/superpowers-community-engineer/
-If this sounds like someone you know, definitely send them our way.
+I am [Sneha](https://www.linkedin.com/in/sneharavindra), a Product Builder (Product Manager with UX taste turned into end-to-end AI Native product builder). My writings are [here](https://sneharavindra.medium.com/).
 
 ## Quickstart
 
@@ -32,12 +30,6 @@ Next up, once you say "go", it launches a *subagent-driven-development* process,
 
 There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Superpowers.
 
-
-## Sponsorship
-
-If Superpowers Rails has helped you do stuff that makes money and you are so inclined, I'd greatly appreciate it if you'd consider [sponsoring my opensource work](https://github.com/sponsors/obra).
-
-**Note:** This is a Rails-focused fork of Jesse Vincent's Superpowers. The original methodology and core concepts belong to him.
 
 
 ## Installation
@@ -244,4 +236,3 @@ Superpowers Rails is a Rails-focused fork of [Jesse Vincent's Superpowers](https
 
 - **Discord**: [Join us](https://discord.gg/35wsABTejz) for community support, questions, and sharing what you're building with Superpowers
 - **Issues**: https://github.com/sneharavindra/superpowers-rails/issues
-- **Release announcements**: [Sign up](https://primeradiant.com/superpowers/) to get notified about new versions
