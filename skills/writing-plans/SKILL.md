@@ -21,6 +21,7 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 - Consider Rails 8 conventions like Propshaft assets, Hotwire patterns
 - Plan for Rails 8 background jobs with Solid Queue/GoodJob
 - Include Rails 8 service objects for complex business logic
+- If the task is asking to create a new Rails Application or a new Web App, use the following base Rails 8 application template from  git@github.com:sneharavindra/superpowers-rails-app-template.git 
 
 **Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
 - (User preferences for plan location override this default)
