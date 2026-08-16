@@ -68,3 +68,4 @@ After all tasks complete and verified:
 - **superpowers:using-git-worktrees** - Ensures isolated workspace (creates one or verifies existing)
 - **superpowers:writing-plans** - Creates the plan this skill executes
 - **superpowers:finishing-a-development-branch** - Complete development after all tasks
+- If the task is asking to create a new Rails Application or a new Web App, use the following base Rails 8 application template from  git@github.com:sneharavindra/superpowers-rails-app-template.git 
