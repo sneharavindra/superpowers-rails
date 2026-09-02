@@ -16,7 +16,7 @@ I am [Sneha](https://www.linkedin.com/in/sneharavindra), a Product Builder (Prod
 
 ## Quickstart
 
-Give your agent Superpowers Rails: [Claude Code](#claude-code), [Codex CLI](#codex-cli), [Codex App](#codex-app), [Factory Droid](#factory-droid), [Gemini CLI](#gemini-cli), [OpenCode](#opencode), [Cursor](#cursor), [GitHub Copilot CLI](#github-copilot-cli).
+Give your agent Superpowers Rails: [Claude Code](#claude-code), [Codex CLI](#codex-cli), [Codex App](#codex-app), [Factory Droid](#factory-droid), [Gemini CLI](#gemini-cli), [OpenCode](#opencode), [Cursor](#cursor), [GitHub Copilot CLI](#github-copilot-cli), [Pi](#pi).
 
 [Watch the demo →](https://youtu.be/r2ZgXiHv0ek)
 
@@ -143,6 +143,16 @@ already use it in another harness.
 
   ```bash
   copilot plugin install superpowers-rails@sneharavindra
+  ```
+
+### Pi
+
+Pi is a coding agent harness with native skill support.
+
+- Install the plugin:
+
+  ```bash
+  pi install git:github.com/sneharavindra/superpowers-rails
   ```
 
 ## The Basic Workflow
