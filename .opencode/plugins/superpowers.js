@@ -128,7 +128,7 @@ const collectSkills = (superpowersSkillsDir) => {
         id: entry.name,
         name,
         description: frontmatter.description,
-        location: skillPath,
+        path: skillPath,
         content,
       });
     } catch {
