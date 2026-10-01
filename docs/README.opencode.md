@@ -2,18 +2,44 @@
 
 Complete guide for using Superpowers Rails with [OpenCode.ai](https://opencode.ai).
 
+## Requirements
+
+**OpenCode v2.x or later.** The plugin uses the v2 plugin API (default export
+with `id` + `setup`, `ctx.skill.transform`, and the `session.context` hook).
+On OpenCode v1 it fails to load with a
+`Plugin must export a default definition` warning in the server logs.
+
 ## Installation
 
-Add superpowers-rails to the `plugin` array in your `opencode.json` (global or project-level):
+Add superpowers-rails to the `plugins` array in your `opencode.json` (global or
+project-level):
 
 ```json
 {
-  "plugin": ["superpowers-rails@git+https://github.com/sneharavindra/superpowers-rails.git"]
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["superpowers-rails@git+https://github.com/sneharavindra/superpowers-rails.git"]
 }
 ```
 
 Restart OpenCode. The plugin installs through OpenCode's plugin manager and
 registers all skills.
+
+### Plugin-free fallback
+
+If you prefer not to use the plugin (or the plugin API changes again), you can
+register the skills directly via `skills.paths` after cloning the repo:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": {
+    "paths": ["./.opencode/superpowers-rails/skills"]
+  }
+}
+```
+
+This gives you all skills but skips the bootstrap injection, so agents will
+need to load the `using-superpowers` skill explicitly.
 
 Verify by asking: "Tell me about your superpowers"
 
@@ -91,7 +117,7 @@ To pin a specific version, use a branch or tag:
 
 ```json
 {
-  "plugin": ["superpowers-rails@git+https://github.com/sneharavindra/superpowers-rails.git#v6.1.1-rails"]
+  "plugins": ["superpowers-rails@git+https://github.com/sneharavindra/superpowers-rails.git#v6.1.1-rails"]
 }
 ```
 
@@ -99,8 +125,8 @@ To pin a specific version, use a branch or tag:
 
 The plugin does two things:
 
-1. **Injects bootstrap context** via the `experimental.chat.messages.transform` hook, adding superpowers awareness to every conversation.
-2. **Registers the skills directory** via the `config` hook, so OpenCode discovers all superpowers skills without symlinks or manual config.
+1. **Injects bootstrap context** via the v2 `session.context` hook (`ctx.session.hook("context", ...)`), adding superpowers awareness to every model call.
+2. **Registers the skills** via the v2 skill transform (`ctx.skill.transform(...)`), so OpenCode discovers all superpowers skills without symlinks or manual config.
 
 ### Tool Mapping
 
@@ -122,8 +148,10 @@ Skills speak in actions rather than naming any one runtime's tools. On OpenCode 
 ### Plugin not loading
 
 1. Check OpenCode logs: `opencode run --print-logs "hello" 2>&1 | grep -i superpowers`
-2. Verify the plugin line in your `opencode.json` is correct
-3. Make sure you're running a recent version of OpenCode
+2. Verify the plugin line in your `opencode.json` uses the v2 `plugins` key (not `plugin`)
+3. Make sure you're running OpenCode v2 or later (`opencode --version`). On v1
+   the plugin fails with `Plugin must export a default definition with an id
+   and an effect or setup function` in the server logs.
 
 ### Windows install issues
 
@@ -141,7 +169,7 @@ Then use the installed package path in `opencode.json`:
 
 ```json
 {
-  "plugin": ["~/.config/opencode/node_modules/superpowers-rails"]
+  "plugins": ["~/.config/opencode/node_modules/superpowers-rails"]
 }
 ```
 
@@ -153,7 +181,8 @@ Then use the installed package path in `opencode.json`:
 
 ### Bootstrap not appearing
 
-1. Check OpenCode version supports `experimental.chat.messages.transform` hook
+1. Check OpenCode logs for `failed to load plugin` — a missing default export
+   or an OpenCode v1 host is the usual cause
 2. Restart OpenCode after config changes
 
 ## Getting Help

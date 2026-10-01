@@ -2,15 +2,18 @@
 
 ## Prerequisites
 
-- [OpenCode.ai](https://opencode.ai) installed
+- [OpenCode.ai](https://opencode.ai) v2.x or later installed (the plugin uses
+  the v2 plugin API; on v1 it fails to load with a
+  `Plugin must export a default definition` warning)
 
 ## Installation
 
-Add superpowers-rails to the `plugin` array in your `opencode.json` (global or project-level):
+Add superpowers-rails to the `plugins` array in your `opencode.json` (global or project-level):
 
 ```json
 {
-  "plugin": ["superpowers-rails@git+https://github.com/sneharavindra/superpowers-rails.git"]
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["superpowers-rails@git+https://github.com/sneharavindra/superpowers-rails.git"]
 }
 ```
 
@@ -59,7 +62,7 @@ To pin a specific version:
 
 ```json
 {
-  "plugin": ["superpowers-rails@git+https://github.com/sneharavindra/superpowers-rails.git#v6.1.1-rails"]
+  "plugins": ["superpowers-rails@git+https://github.com/sneharavindra/superpowers-rails.git#v6.1.1-rails"]
 }
 ```
 
@@ -68,8 +71,8 @@ To pin a specific version:
 ### Plugin not loading
 
 1. Check logs: `opencode run --print-logs "hello" 2>&1 | grep -i superpowers`
-2. Verify the plugin line in your `opencode.json`
-3. Make sure you're running a recent version of OpenCode
+2. Verify the plugin line in your `opencode.json` uses the v2 `plugins` key (not `plugin`)
+3. Make sure you're running OpenCode v2 or later (`opencode --version`)
 
 ### Windows install issues
 
@@ -87,7 +90,7 @@ Then use the installed package path in `opencode.json`:
 
 ```json
 {
-  "plugin": ["~/.config/opencode/node_modules/superpowers-rails"]
+  "plugins": ["~/.config/opencode/node_modules/superpowers-rails"]
 }
 ```
 

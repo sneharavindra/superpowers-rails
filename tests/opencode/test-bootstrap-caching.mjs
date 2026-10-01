@@ -29,15 +29,32 @@ fs.readFileSync = function (...args) {
 };
 
 const mod = await import(pathToFileURL(pluginPath).href);
-const plugin = await mod.SuperpowersPlugin({ client: {}, directory: '.' });
-const transform = plugin['experimental.chat.messages.transform'];
+
+// v2 plugin contract: default export { id, setup }
+if (mod.default?.id !== 'superpowers-rails' || typeof mod.default?.setup !== 'function') {
+  console.error('FAIL: plugin must default-export { id, setup } (OpenCode v2 contract)');
+  process.exit(1);
+}
+
+// Mock v2 plugin context: capture the session.context hook
+let contextHook = null;
+const ctx = {
+  skill: { transform: async () => {} },
+  session: { hook: async (name, cb) => { if (name === 'context') contextHook = cb; } },
+};
+await mod.default.setup(ctx);
+if (!contextHook) {
+  console.error('FAIL: setup did not register a session context hook');
+  process.exit(1);
+}
+const transform = contextHook;
 
 const firstOutput = makeOutput(`${scenario} bootstrap first step`);
-await transform({}, firstOutput);
+await transform({ messages: firstOutput.messages });
 const afterFirst = { existsCount, readCount };
 
 const secondOutput = makeOutput(`${scenario} bootstrap second step`);
-await transform({}, secondOutput);
+await transform({ messages: secondOutput.messages });
 const afterSecond = { existsCount, readCount };
 
 const result = {
@@ -75,7 +92,7 @@ function isBootstrapSkillPath(filePath) {
 function makeOutput(text) {
   return {
     messages: [{
-      info: { role: 'user' },
+      role: 'user',
       parts: [{ type: 'text', text }],
     }],
   };
